@@ -1,0 +1,528 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Barlow:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC82;
+    --gold-dim: #8B7340;
+    --ink: #1A1A1A;
+    --ink-mid: #3D3D3A;
+    --ink-light: #6B6860;
+    --cream: #F8F5EE;
+    --cream-dark: #EDE9DF;
+    --line: rgba(201,168,76,0.25);
+    --layer1: #8B2A2A;
+    --layer2: #1E4A6B;
+    --layer3: #2A5C3A;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --gold: #D4A843;
+      --gold-light: #EDD07A;
+      --gold-dim: #A08840;
+      --ink: #F0EDE4;
+      --ink-mid: #C8C4BA;
+      --ink-light: #8A8680;
+      --cream: #1C1A16;
+      --cream-dark: #252218;
+      --line: rgba(212,168,67,0.2);
+      --layer1: #C05050;
+      --layer2: #4A85B0;
+      --layer3: #5A9B6A;
+    }
+  }
+
+  body { background: transparent; font-family: 'Barlow', sans-serif; }
+
+  .wrap {
+    padding: 2rem 1.5rem 3rem;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .logo-box {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .header-text p {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .badge {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .badge span {
+    display: block;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .badge strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink-mid);
+  }
+
+  .layer {
+    margin-bottom: 2rem;
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--cream-dark);
+  }
+
+  .layer-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .layer-header:hover { background: rgba(201,168,76,0.04); }
+
+  .layer-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .layer-1 .layer-num { background: rgba(139,42,42,0.12); color: var(--layer1); border: 0.5px solid rgba(139,42,42,0.3); }
+  .layer-2 .layer-num { background: rgba(30,74,107,0.12); color: var(--layer2); border: 0.5px solid rgba(30,74,107,0.3); }
+  .layer-3 .layer-num { background: rgba(42,92,58,0.12); color: var(--layer3); border: 0.5px solid rgba(42,92,58,0.3); }
+
+  .layer-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .layer-title p {
+    font-size: 11px;
+    color: var(--ink-light);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .chevron {
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s;
+    color: var(--gold-dim);
+  }
+
+  .layer.open .chevron { transform: rotate(180deg); }
+
+  .layer-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+    border-top: 0.5px solid var(--line);
+  }
+
+  .layer.open .layer-body { max-height: 1200px; }
+
+  .layer-inner { padding: 1.25rem; }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .pillar {
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--cream);
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .pillar:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .pillar-zh {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--layer1);
+  }
+
+  .pillar-en {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .systems {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .systems { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .system-item {
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 8px;
+    background: var(--cream);
+    text-align: center;
+    cursor: default;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .system-item:hover {
+    border-color: rgba(30,74,107,0.5);
+    background: rgba(30,74,107,0.04);
+  }
+
+  .system-zh {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--layer2);
+  }
+
+  .system-en {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .dim-grid { grid-template-columns: 1fr; }
+  }
+
+  .dim-group {
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .dim-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .dim-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .dim-spirit .dim-icon { background: rgba(139,42,42,0.12); color: var(--layer1); }
+  .dim-belief .dim-icon { background: rgba(30,74,107,0.12); color: var(--layer2); }
+  .dim-ability .dim-icon { background: rgba(42,92,58,0.12); color: var(--layer3); }
+  .dim-level .dim-icon  { background: rgba(201,168,76,0.15); color: var(--gold-dim); }
+
+  .dim-group-header h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+
+  .dim-group-header p {
+    font-size: 10px;
+    color: var(--ink-light);
+    letter-spacing: 0.05em;
+    margin-top: 1px;
+  }
+
+  .dim-items { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+  .dim-item { display: flex; align-items: center; gap: 8px; }
+
+  .dim-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+  .dim-spirit .dim-dot { background: var(--layer1); }
+  .dim-belief .dim-dot { background: var(--layer2); }
+  .dim-ability .dim-dot { background: var(--layer3); }
+  .dim-level .dim-dot  { background: var(--gold); }
+
+  .dim-item-zh { font-size: 13px; font-weight: 500; color: var(--ink); min-width: 44px; }
+  .dim-item-en { font-size: 11px; color: var(--ink-light); font-weight: 300; }
+
+  .mountain-connector {
+    display: flex;
+    justify-content: center;
+    margin: -0.5rem 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 0.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer p { font-size: 11px; color: var(--ink-light); font-weight: 300; letter-spacing: 0.05em; }
+
+  .years-badge { display: flex; align-items: baseline; gap: 4px; }
+
+  .years-badge strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .years-badge span { font-size: 11px; color: var(--ink-light); }
+</style>
+
+<div class="wrap">
+
+  <div class="header">
+    <div class="logo-box">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <polygon points="28,6 50,46 6,46" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="28,14 42,46 14,46" fill="rgba(201,168,76,0.08)" stroke="var(--gold-dim)" stroke-width="0.75" stroke-linejoin="round"/>
+        <line x1="28" y1="6" x2="28" y2="46" stroke="var(--gold)" stroke-width="0.5" opacity="0.4"/>
+        <line x1="6" y1="46" x2="50" y2="46" stroke="var(--gold)" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>朗玛峰创投 · Everest Venture Capital</h1>
+      <p>Investment Selection Methodology · 初创企业评估方法论</p>
+    </div>
+    <div class="badge">
+      <span>Established</span>
+      <strong>19 Years</strong>
+    </div>
+  </div>
+
+  <!-- Layer 1 -->
+  <div class="layer layer-1 open" id="l1">
+    <div class="layer-header" onclick="toggle('l1')">
+      <div class="layer-num">Ⅰ</div>
+      <div class="layer-title">
+        <h2>八大本质 · Eight Core Essences</h2>
+        <p>Fundamental nature of a startup · 初创企业的核心判断维度</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="layer-body">
+      <div class="layer-inner">
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-zh">效率</div><div class="pillar-en">Efficiency</div></div>
+          <div class="pillar"><div class="pillar-zh">规模</div><div class="pillar-en">Scale</div></div>
+          <div class="pillar"><div class="pillar-zh">卓越</div><div class="pillar-en">Excellence</div></div>
+          <div class="pillar"><div class="pillar-zh">责任</div><div class="pillar-en">Accountability</div></div>
+          <div class="pillar"><div class="pillar-zh">增长</div><div class="pillar-en">Growth</div></div>
+          <div class="pillar"><div class="pillar-zh">创新</div><div class="pillar-en">Innovation</div></div>
+          <div class="pillar"><div class="pillar-zh">技术</div><div class="pillar-en">Technology</div></div>
+          <div class="pillar"><div class="pillar-zh">道义</div><div class="pillar-en">Integrity</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mountain-connector">
+    <svg width="2" height="28" viewBox="0 0 2 28"><line x1="1" y1="0" x2="1" y2="28" stroke="var(--gold)" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.6"/></svg>
+  </div>
+
+  <!-- Layer 2 -->
+  <div class="layer layer-2 open" id="l2">
+    <div class="layer-header" onclick="toggle('l2')">
+      <div class="layer-num">Ⅱ</div>
+      <div class="layer-title">
+        <h2>十大系统 · Ten Organizational Systems</h2>
+        <p>Systemic evaluation of the enterprise · 企业运营体系全维审视</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="layer-body">
+      <div class="layer-inner">
+        <div class="systems">
+          <div class="system-item"><div class="system-zh">企业家</div><div class="system-en">Founder</div></div>
+          <div class="system-item"><div class="system-zh">团队</div><div class="system-en">Team</div></div>
+          <div class="system-item"><div class="system-zh">员工</div><div class="system-en">Talent</div></div>
+          <div class="system-item"><div class="system-zh">产品</div><div class="system-en">Product</div></div>
+          <div class="system-item"><div class="system-zh">客户</div><div class="system-en">Customer</div></div>
+          <div class="system-item"><div class="system-zh">资本</div><div class="system-en">Capital</div></div>
+          <div class="system-item"><div class="system-zh">科技</div><div class="system-en">Technology</div></div>
+          <div class="system-item"><div class="system-zh">方向</div><div class="system-en">Direction</div></div>
+          <div class="system-item"><div class="system-zh">时机</div><div class="system-en">Timing</div></div>
+          <div class="system-item"><div class="system-zh">国家战略</div><div class="system-en">Nat'l Strategy</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mountain-connector">
+    <svg width="2" height="28" viewBox="0 0 2 28"><line x1="1" y1="0" x2="1" y2="28" stroke="var(--gold)" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.6"/></svg>
+  </div>
+
+  <!-- Layer 3 -->
+  <div class="layer layer-3 open" id="l3">
+    <div class="layer-header" onclick="toggle('l3')">
+      <div class="layer-num">Ⅲ</div>
+      <div class="layer-title">
+        <h2>企业家十二维 · 12 Founder Dimensions</h2>
+        <p>In-depth assessment of the founder · 创始人深度评估框架</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="layer-body">
+      <div class="layer-inner">
+        <div class="dim-grid">
+          <div class="dim-group dim-spirit">
+            <div class="dim-group-header">
+              <div class="dim-icon">精</div>
+              <div><h3>精神 · Spirit</h3><p>Mindset & values foundation</p></div>
+            </div>
+            <div class="dim-items">
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">扎根一线</div><div class="dim-item-en">Front-line grounding</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">不忘初心</div><div class="dim-item-en">Original intent</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">长期主义</div><div class="dim-item-en">Long-termism</div></div></div>
+            </div>
+          </div>
+          <div class="dim-group dim-belief">
+            <div class="dim-group-header">
+              <div class="dim-icon">信</div>
+              <div><h3>信仰 · Belief</h3><p>Conviction in core drivers</p></div>
+            </div>
+            <div class="dim-items">
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">科技信仰</div><div class="dim-item-en">Tech conviction</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">资本信仰</div><div class="dim-item-en">Capital conviction</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">产品信仰</div><div class="dim-item-en">Product conviction</div></div></div>
+            </div>
+          </div>
+          <div class="dim-group dim-ability">
+            <div class="dim-group-header">
+              <div class="dim-icon">能</div>
+              <div><h3>能力 · Capability</h3><p>Execution & operational strength</p></div>
+            </div>
+            <div class="dim-items">
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">业务能力</div><div class="dim-item-en">Business acumen</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">管理能力</div><div class="dim-item-en">Management skill</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">研发能力</div><div class="dim-item-en">R&D capacity</div></div></div>
+            </div>
+          </div>
+          <div class="dim-group dim-level">
+            <div class="dim-group-header">
+              <div class="dim-icon">段</div>
+              <div><h3>段位 · Stature</h3><p>Vision, scope & ambition</p></div>
+            </div>
+            <div class="dim-items">
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">量级</div><div class="dim-item-en">Scale of thinking</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">格局</div><div class="dim-item-en">Strategic breadth</div></div></div>
+              <div class="dim-item"><div class="dim-dot"></div><div><div class="dim-item-zh">志向</div><div class="dim-item-en">Ambition & purpose</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>朗玛峰创投 · Everest Venture Capital Investment Methodology</p>
+    <div class="years-badge">
+      <strong>19</strong>
+      <span>years of field-tested insight · 年实战经验提炼</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
